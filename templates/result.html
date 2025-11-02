@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartSafar Results</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='new_logo.jpg') }}">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+      scroll-behavior: smooth;
+      color: #1a202c;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      background: #f7fafc;
+    }
+
+    .section {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      padding: 100px 20px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(247, 250, 252, 0.95) 100%);
+      z-index: 0;
+    }
+
+    /* Professional navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  padding: 12px 0;
+}
+
+/* Brand logo */
+.navbar-brand {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  color: #2d3748 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover img {
+  transform: scale(1.05);
+}
+
+.brand-text {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Professional navbar links */
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: #4a5568 !important;
+  padding: 10px 24px;
+  margin: 0 6px;
+  background: transparent;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 0.95rem;
+  letter-spacing: -0.2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #2563eb !important;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.nav-link.active-nav {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.nav-link.active-nav::after {
+  width: 0;
+}
+
+    .glass-card {
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08),
+                  0 1px 3px rgba(0, 0, 0, 0.06);
+      padding: 40px;
+      color: #2d3748;
+      max-width: 1100px;
+      width: 90%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12),
+                  0 4px 12px rgba(0, 0, 0, 0.08);
+      border-color: rgba(37, 99, 235, 0.2);
+    }
+
+    .glass-card h2 {
+      color: #1a202c;
+      margin-bottom: 24px;
+      font-weight: 700;
+      font-family: "Inter", sans-serif;
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .glass-card h2 i {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .glass-card .text-content {
+      flex: 1 1 60%;
+      padding-right: 20px;
+    }
+
+    .glass-card .text-content p,
+    .glass-card .text-content ul li {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 12px;
+      color: #4a5568;
+    }
+
+    .glass-card .text-content strong {
+      color: #2d3748;
+      font-weight: 600;
+    }
+
+    .img-box {
+      flex: 1 1 35%;
+      text-align: center;
+      position: relative;
+    }
+
+    .img-box img {
+      max-width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .glass-card:hover .img-box img {
+      transform: scale(1.03);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .glass-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .text-content, .img-box {
+        flex: 1 1 100%;
+      }
+
+      .navbar-nav {
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .nav-link {
+        display: inline-block;
+        margin: 5px 0;
+      }
+    }
+
+    /* Professional stay section layout */
+.stay-flex-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  max-width: 1100px;
+  width: 90%;
+  margin: auto;
+  padding: 40px;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+/* Each column (hotels & parking) */
+.stay-column {
+  flex: 1 1 48%;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.stay-column:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: rgba(37, 99, 235, 0.2);
+  transform: translateY(-3px);
+}
+
+.stay-column h2 {
+  color: #1a202c;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+}
+
+.stay-column h2 i {
+  color: #2563eb;
+}
+
+/* Scrollable area inside each list */
+.stay-scroll-box {
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 15px;
+  margin-top: 15px;
+}
+
+.stay-scroll-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stay-scroll-box::-webkit-scrollbar-track {
+  background: #f7fafc;
+  border-radius: 10px;
+}
+
+.stay-scroll-box::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  border-radius: 10px;
+}
+
+.stay-scroll-box ul {
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.stay-scroll-box ul li {
+  padding: 16px;
+  margin-bottom: 10px;
+  background: #f7fafc;
+  border-radius: 8px;
+  border-left: 3px solid #2563eb;
+  transition: all 0.2s ease;
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+.stay-scroll-box ul li:hover {
+  background: #edf2f7;
+  transform: translateX(5px);
+  border-left-color: #7c3aed;
+}
+
+.stay-scroll-box ul li strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .stay-flex-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Enhanced Attractions Grid Styles */
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 32px;
+  margin-top: 32px;
+  padding: 0 20px;
+}
+
+.attraction-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.attraction-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.attraction-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.attraction-image-container {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.attraction-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.attraction-card:hover .attraction-image {
+  transform: scale(1.1);
+}
+
+.attraction-image-placeholder {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s ease;
+}
+
+.attraction-image-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.4;
+}
+
+.attraction-image-placeholder::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.1) 0%, transparent 50%);
+}
+
+.attraction-card:hover .attraction-image-placeholder {
+  transform: scale(1.05);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: white;
+  z-index: 3;
+  position: relative;
+  padding: 20px;
+}
+
+.placeholder-content i {
+  font-size: 3.5rem;
+  opacity: 0.95;
+  margin-bottom: 8px;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.placeholder-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+/* Enhanced category-specific gradients */
+.attraction-image-placeholder[data-category*="Museum"] {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.attraction-image-placeholder[data-category*="Temple"] {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.attraction-image-placeholder[data-category*="Heritage"] {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #2d3748;
+}
+
+.attraction-image-placeholder[data-category*="Historical"] {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  color: #2d3748;
+}
+
+.attraction-image-placeholder[data-category*="Tourist Sight"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.attraction-image-placeholder[data-category*="Attraction"] {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: #2d3748;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.image-placeholder i {
+  font-size: 2.5rem;
+  opacity: 0.8;
+}
+
+.attraction-category-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #2d3748;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.5);
+  z-index: 2;
+}
+
+.attraction-content {
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.attraction-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.attraction-title-icon {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  flex-shrink: 0;
+}
+
+.attraction-location {
+  color: #718096;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attraction-location i {
+  color: #e53e3e;
+  flex-shrink: 0;
+}
+
+.attraction-description {
+  color: #4a5568;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.attraction-details {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-item {
+  padding: 16px;
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
+  border-left-color: #764ba2;
+  transform: translateX(4px);
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-label i {
+  color: #667eea;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.detail-text {
+  color: #4a5568;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.attraction-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  color: white;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  padding: 14px 20px;
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.coordinates-display {
+  font-family: 'Courier New', monospace;
+  background: #2d3748;
+  color: #68d391;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.coordinates-display i {
+  color: #68d391;
+}
+
+/* Loading animation for attraction cards */
+.attraction-card.loading {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* No attractions found styling */
+.no-attractions-card {
+  text-align: center;
+  padding: 60px 40px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 20px;
+  border: 2px dashed #cbd5e0;
+  color: #4a5568;
+  grid-column: 1 / -1;
+}
+
+.no-attractions-card h3 {
+  color: #2d3748;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.no-attractions-card i {
+  color: #667eea;
+  font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+  .attractions-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 16px;
+  }
+  
+  .attraction-title {
+    font-size: 1.3rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .attraction-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn-primary, .btn-secondary {
+    justify-content: center;
+    flex: none;
+  }
+  
+  .no-attractions-card {
+    padding: 40px 20px;
+  }
+  
+  .no-attractions-card h3 {
+    font-size: 1.3rem;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+  .download-itinerary-cta {
+    margin-top: 28px;
+  }
+
+  .download-itinerary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0fb57a 0%, #0a9667 60%, #087454 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 18px 36px rgba(8, 116, 84, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .download-itinerary-btn .icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .download-itinerary-btn .icon-circle i {
+    font-size: 1.2rem;
+    color: #ffffff;
+  }
+
+  .download-itinerary-btn .label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.15;
+  }
+
+  .download-itinerary-btn .label .title {
+    font-size: 1.05rem;
+  }
+
+  .download-itinerary-btn .label .subtitle {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  .download-itinerary-btn .badge {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .download-itinerary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 46px rgba(8, 116, 84, 0.45);
+  }
+
+  .download-itinerary-btn:focus-visible {
+    outline: 3px solid rgba(16, 185, 129, 0.55);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .download-itinerary-btn {
+      width: 100%;
+      justify-content: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .download-itinerary-btn .badge {
+      display: none;
+    }
+  }
+
+  </style>
+</head>
+
+
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid px-4  image">
+    <a class="navbar-brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='new_logo.jpg') }}" alt="SmartSafar Logo" style="height: 60px; border-radius: 10px;">
+      <span class="brand-text">SMART SAFAR</span>
+    </a>
+
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon bg-light"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+        <li class="nav-item"><a class="nav-link" href="#transport">Transport</a></li>
+        <li class="nav-item"><a class="nav-link" href="#eco">Eco-Tip</a></li>
+        <li class="nav-item"><a class="nav-link" href="#packing">Packing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#attractions">Attractions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stay">Stay & Parking</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Overview Section -->
+<section id="overview" class="section" style="background-image: url('https://images.pexels.com/photos/9909219/pexels-photo-9909219.jpeg');">
+  <div class="glass-card">
+    <div class="text-content">
+      <h2><i class="fas fa-cloud-sun"></i> Travel Overview</h2>
+      <p><strong>Location:</strong> {{ result.place }}</p>
+      <p><strong>Temperature:</strong> {{ result.predicted_temp_c }}°C / {{ result.predicted_temp_f }}°F</p>
+      <p><strong>Weather:</strong> {{ result.weather_desc }}</p>
+      <p><strong>Suitability:</strong> {{ result.suitability }}</p>
+      <p><strong>Air Quality:</strong> {{ result.air_quality }}</p>
+      <p><strong>Tourist Interest:</strong> {{ result.tourist_interest }}</p>
+      <p><strong>Travel Advice:</strong> {{ result.travel_advice}}</p>
+      
+      <!-- Download Itinerary Button -->
+      <div class="download-itinerary-cta">
+        <a href="{{ url_for('download_itinerary') }}" class="download-itinerary-btn" aria-label="Download itinerary as PDF">
+          <span class="icon-circle">
+            <i class="fas fa-download"></i>
+          </span>
+          <span class="label">
+            <span class="title">Download Itinerary</span>
+            <span class="subtitle">Personalized PDF ready to share</span>
+          </span>
+          <span class="badge">PDF</span>
+        </a>
+      </div>
+    </div>
+    <div class="img-box">
+      <img src="/static/weather.jpg" alt="Weather Overview">
+    </div>
+  </div>
+</section>
+
+<!-- Transport Section -->
+<section id="transport" class="section" style="background-image: url('https://images.unsplash.com/photo-1577260382275-88739b8ba8a4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+  <div class="glass-card">
+    <div class="text-content">
+      <h2><i class="fas fa-suitcase-rolling"></i> Transport Suggestions</h2>
+      {% if result.transport_info %}
+        <ul class="list-unstyled">
+          <li><strong>From:</strong> {{ result.transport_info.source }}</li>
+          <li><strong>To:</strong> {{ result.transport_info.destination }}</li>
+          <li><strong>Distance:</strong> {{ result.transport_info.distance_km }}</li>
+          <li><strong>Train Fare:</strong> {{ result.transport_info.train_range }}</li>
+          <li><strong>Bus Fare:</strong> {{ result.transport_info.bus_fare }}</li>
+          <li><strong>Flight Fare:</strong> {{ result.transport_info.flight_fare }}</li>
+        </ul>
+      {% else %}
+        <p>No transport data available for this route.</p>
+      {% endif %}
+    </div>
+    <div class="img-box">
+      <img src="/static/metro.jpg" alt="Transport">
+    </div>
+  </div>
+</section>
+
+
+<!-- Eco Section -->
+<section id="eco" class="section" style="background-image: url('https://images.pexels.com/photos/886521/pexels-photo-886521.jpeg');">
+  <div class="glass-card">
+    <div class="text-content">
+      <h2><i class="fas fa-leaf"></i> Eco Travel Tips</h2>
+      <ul>
+        {% for tip in result.eco_tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+      <p><strong>Recommended Mode:</strong> Eco-friendly Transport</p>
+    </div>
+    <div class="img-box">
+      <img src="https://images.pexels.com/photos/32588450/pexels-photo-32588450.jpeg" alt="Eco Travel">
+    </div>
+  </div>
+</section>
+
+<!-- Packing Section -->
+<section id="packing" class="section" style="background-image: url('https://images.pexels.com/photos/18054680/pexels-photo-18054680.jpeg');">
+  <div class="glass-card">
+    <div class="text-content">
+      <h2><i class="fas fa-suitcase-rolling"></i> Packing Suggestions</h2>
+      <ul>
+        {% for item in result.packing_list %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="img-box">
+      <img src="/static/packing.jpg" alt="Packing">
+    </div>
+  </div>
+</section>
+
+
+<!-- Attractions Section -->
+<section id="attractions" class="section" style="background-image: url('https://images.pexels.com/photos/163194/old-retro-antique-vintage-163194.jpeg');">
+  <div class="glass-card" style="max-width: 1200px; flex-direction: column;">
+    <h2><i class="fas fa-map-marked-alt"></i> Top Attractions</h2>
+    
+    <div class="attractions-grid">
+      {% for spot in result.famous_destinations %}
+      <div class="attraction-card">
+        <!-- Image Section -->
+        <div class="attraction-image-container">
+          <!-- Real image that falls back to gradient on error -->
+          <img src="{{ spot.image_url }}" 
+               alt="{{ spot.name }}" 
+               class="attraction-real-image"
+               loading="lazy"
+               onload="this.style.opacity='1';"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; console.log('Failed to load image for {{ spot.name }}');"
+               style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; display: block; opacity: 0; transition: opacity 0.3s ease;">
+          
+          <!-- Fallback CSS gradient (hidden by default) -->
+          <div class="attraction-image-placeholder" data-category="{{ spot.category }}" style="display: none;">
+            <div class="placeholder-content">
+              <i class="fas fa-{% if 'museum' in spot.category.lower() %}building{% elif 'temple' in spot.category.lower() %}place-of-worship{% elif 'monument' in spot.category.lower() %}monument{% elif 'heritage' in spot.category.lower() %}landmark{% else %}map-marker-alt{% endif %}"></i>
+              <span class="placeholder-title">{{ spot.name[:25] }}</span>
+            </div>
+          </div>
+          <div class="attraction-category-badge">{{ spot.category }}</div>
+        </div>
+        
+        <!-- Content Section -->
+        <div class="attraction-content">
+          <h3 class="attraction-title">
+            <i class="fas fa-landmark attraction-title-icon"></i>
+            {{ spot.name }}
+          </h3>
+          
+          <div class="attraction-location">
+            <i class="fas fa-map-marker-alt"></i>
+            {{ spot.location }}
+          </div>
+          
+          <div class="attraction-description">
+            {{ spot.description }}
+          </div>
+          
+          <div class="attraction-details">
+            {% if spot.historical_significance %}
+            <div class="detail-item">
+              <div class="detail-label">
+                <i class="fas fa-history"></i>
+                Historical Significance
+              </div>
+              <div class="detail-text">{{ spot.historical_significance }}</div>
+            </div>
+            {% endif %}
+            
+            {% if spot.visitor_info %}
+            <div class="detail-item">
+              <div class="detail-label">
+                <i class="fas fa-info-circle"></i>
+                Visitor Information
+              </div>
+              <div class="detail-text">{{ spot.visitor_info }}</div>
+            </div>
+            {% endif %}
+            
+            {% if spot.interesting_fact %}
+            <div class="detail-item">
+              <div class="detail-label">
+                <i class="fas fa-lightbulb"></i>
+                Did You Know?
+              </div>
+              <div class="detail-text">{{ spot.interesting_fact }}</div>
+            </div>
+            {% endif %}
+          </div>
+          
+          {% if spot.coordinates %}
+          <div class="coordinates-display">
+            <i class="fas fa-compass"></i> {{ spot.coordinates }}
+          </div>
+          {% endif %}
+          
+          <!-- Action Buttons -->
+          <div class="attraction-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query={{ spot.coordinates }}" 
+               target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <i class="fas fa-directions"></i> Get Directions
+            </a>
+            <a href="{{ spot.google_image_search }}" 
+               target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <i class="fas fa-images"></i> View Photos
+            </a>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="no-attractions-card">
+        <h3><i class="fas fa-search"></i> No attractions found</h3>
+        <p>We couldn't fetch nearby attractions for this location. Try again or explore the Transport/Stay sections for suggestions.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Stay Section -->
+<section id="stay" class="section" style="background-image: url('https://images.pexels.com/photos/938580/pexels-photo-938580.jpeg');">
+  <div class="glass-card stay-flex-wrapper">
+
+    <!-- Hotels Column -->
+    <div class="stay-column">
+      <h2><i class="fas fa-hotel"></i> Hotels</h2>
+      <div class="stay-scroll-box">
+        <ul>
+          {% for hotel in result.Hotels %}
+          <li class="hotel-card" style="margin-bottom:12px; list-style:none;">
+            <h5>
+              {% if hotel.url %}
+                <a href="{{ hotel.url }}" target="_blank" style="color: papayawhip;">{{ hotel.name }}</a>
+              {% else %}
+                {{ hotel.name }}
+              {% endif %}
+            </h5>
+            <p><strong>Address:</strong> {{ hotel.address }}</p>
+            <!-- <p><strong>Price:</strong> {{ hotel.price }}</p> -->
+          </li>
+          {% endfor %}
+
+        </ul>
+      </div>
+    </div>
+
+    <!-- Parking Column -->
+    <div class="stay-column">
+      <h2><i class="fas fa-parking"></i> Parking</h2>
+      <div class="stay-scroll-box">
+        <ul>
+          {% for p in result.parking_info %}
+          <li><strong>{{ p.name }}</strong> — {{ p.address }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scripts -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sections = document.querySelectorAll(".section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    const observerOptions = {
+      root: null,
+      threshold: 0.5,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const id = entry.target.getAttribute("id");
+        const navItem = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => link.classList.remove("active-nav"));
+          if (navItem) navItem.classList.add("active-nav");
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Add smooth scrolling animations for attraction cards
+    const attractionCards = document.querySelectorAll('.attraction-card');
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    attractionCards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+      cardObserver.observe(card);
+    });
+  });
+</script>
+
+</body>
+</html>

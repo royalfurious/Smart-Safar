@@ -1,0 +1,1 @@
+pip install flask requests pytrends google-auth google-auth-oauthlib
